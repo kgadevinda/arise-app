@@ -301,6 +301,12 @@ class _PathCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final abilityText = switch (option.title) {
+      'FIGHTER' => 'Direct confrontation, high damage\noutput',
+      'STRATEGIST' => 'Buff allies, debuff enemies, analyze\nweaknesses',
+      _ => option.ability,
+    };
+
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 364),
       child: GestureDetector(
@@ -391,25 +397,29 @@ class _PathCard extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 20),
-                      Align(
-                        alignment: Alignment.center,
-                        child: _InfoChip(
-                          text: option.focus,
-                          textColor: const Color(0xFFB986DD),
-                          borderColor: const Color(0x7A7F2BB8),
-                          maxWidth: 190,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Align(
-                        alignment: Alignment.center,
-                        child: _InfoChip(
-                          text: option.ability,
-                          textColor: const Color(0xFF00D3FF),
-                          borderColor: const Color(0x80521E7D),
-                          maxWidth: 236,
-                          minHeight: 36,
-                          alignLeft: true,
+                      Padding(
+                        padding: const EdgeInsets.only(left: 80),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _InfoChip(
+                              text: option.focus,
+                              textColor: const Color(0xFFB986DD),
+                              borderColor: const Color(0x7A7F2BB8),
+                              maxWidth: 190,
+                            ),
+                            const SizedBox(height: 10),
+                            _InfoChip(
+                              text: abilityText,
+                              textColor: const Color(0xFF00D3FF),
+                              borderColor: const Color(0x80265470),
+                              maxWidth: 232,
+                              minHeight: abilityText.contains('\n') ? 62 : 38,
+                              alignLeft: true,
+                              isAbility: true,
+                              fixedWidth: true,
+                            ),
+                          ],
                         ),
                       ),
                     ],
@@ -454,55 +464,236 @@ class _IconGlyph extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (type == _PathIconType.sword) {
-      return CustomPaint(size: const Size(31, 31), painter: _SwordPainter());
-    }
-
-    final icon = switch (type) {
-      _PathIconType.target => Icons.adjust_rounded,
-      _PathIconType.bolt => Icons.bolt_rounded,
-      _PathIconType.shield => Icons.shield_outlined,
-      _PathIconType.brain => Icons.psychology_outlined,
-      _PathIconType.sword => Icons.close_rounded,
+    final painter = switch (type) {
+      _PathIconType.sword => _SwordPainter(),
+      _PathIconType.target => _TargetPainter(),
+      _PathIconType.bolt => _BoltPainter(),
+      _PathIconType.shield => _ShieldPainter(),
+      _PathIconType.brain => _BrainPainter(),
     };
 
-    return Icon(icon, color: Colors.white, size: 33);
+    return CustomPaint(size: const Size(34, 34), painter: painter);
   }
+}
+
+Paint _whiteStroke(double width) {
+  return Paint()
+    ..color = Colors.white
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = width
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round;
 }
 
 class _SwordPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Colors.white
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.6
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-
-    final shadow = Paint()
-      ..color = const Color(0x55FFFFFF)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 5
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
+    final paint = _whiteStroke(2.4);
 
     final blade = Path()
-      ..moveTo(size.width * 0.18, size.height * 0.17)
-      ..lineTo(size.width * 0.72, size.height * 0.71);
+      ..moveTo(size.width * 0.18, size.height * 0.15)
+      ..lineTo(size.width * 0.72, size.height * 0.69);
 
     final guard = Path()
-      ..moveTo(size.width * 0.45, size.height * 0.63)
-      ..lineTo(size.width * 0.62, size.height * 0.46);
+      ..moveTo(size.width * 0.39, size.height * 0.66)
+      ..lineTo(size.width * 0.62, size.height * 0.43);
 
     final handle = Path()
-      ..moveTo(size.width * 0.68, size.height * 0.74)
-      ..lineTo(size.width * 0.83, size.height * 0.89);
+      ..moveTo(size.width * 0.67, size.height * 0.73)
+      ..lineTo(size.width * 0.85, size.height * 0.91);
 
-    canvas.drawPath(blade, shadow);
     canvas.drawPath(blade, paint);
     canvas.drawPath(guard, paint);
     canvas.drawPath(handle, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _TargetPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width * 0.5, size.height * 0.5);
+    final paint = _whiteStroke(2.5);
+
+    canvas.drawCircle(center, size.width * 0.31, paint);
+    canvas.drawCircle(center, size.width * 0.19, paint);
+    canvas.drawCircle(center, size.width * 0.07, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _BoltPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..moveTo(size.width * 0.58, size.height * 0.12)
+      ..lineTo(size.width * 0.23, size.height * 0.53)
+      ..lineTo(size.width * 0.47, size.height * 0.53)
+      ..lineTo(size.width * 0.37, size.height * 0.88)
+      ..lineTo(size.width * 0.79, size.height * 0.39)
+      ..lineTo(size.width * 0.54, size.height * 0.39)
+      ..lineTo(size.width * 0.58, size.height * 0.12);
+
+    canvas.drawPath(path, _whiteStroke(2.5));
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _ShieldPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..moveTo(size.width * 0.5, size.height * 0.13)
+      ..cubicTo(
+        size.width * 0.6,
+        size.height * 0.22,
+        size.width * 0.73,
+        size.height * 0.25,
+        size.width * 0.82,
+        size.height * 0.27,
+      )
+      ..lineTo(size.width * 0.82, size.height * 0.52)
+      ..cubicTo(
+        size.width * 0.82,
+        size.height * 0.71,
+        size.width * 0.67,
+        size.height * 0.84,
+        size.width * 0.5,
+        size.height * 0.91,
+      )
+      ..cubicTo(
+        size.width * 0.33,
+        size.height * 0.84,
+        size.width * 0.18,
+        size.height * 0.71,
+        size.width * 0.18,
+        size.height * 0.52,
+      )
+      ..lineTo(size.width * 0.18, size.height * 0.27)
+      ..cubicTo(
+        size.width * 0.27,
+        size.height * 0.25,
+        size.width * 0.4,
+        size.height * 0.22,
+        size.width * 0.5,
+        size.height * 0.13,
+      );
+
+    canvas.drawPath(path, _whiteStroke(2.4));
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class _BrainPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = _whiteStroke(2.4);
+
+    final left = Path()
+      ..moveTo(size.width * 0.46, size.height * 0.2)
+      ..cubicTo(
+        size.width * 0.32,
+        size.height * 0.1,
+        size.width * 0.18,
+        size.height * 0.21,
+        size.width * 0.21,
+        size.height * 0.36,
+      )
+      ..cubicTo(
+        size.width * 0.08,
+        size.height * 0.43,
+        size.width * 0.12,
+        size.height * 0.62,
+        size.width * 0.26,
+        size.height * 0.64,
+      )
+      ..cubicTo(
+        size.width * 0.23,
+        size.height * 0.79,
+        size.width * 0.39,
+        size.height * 0.88,
+        size.width * 0.49,
+        size.height * 0.76,
+      )
+      ..lineTo(size.width * 0.49, size.height * 0.23);
+
+    final right = Path()
+      ..moveTo(size.width * 0.54, size.height * 0.2)
+      ..cubicTo(
+        size.width * 0.68,
+        size.height * 0.1,
+        size.width * 0.82,
+        size.height * 0.21,
+        size.width * 0.79,
+        size.height * 0.36,
+      )
+      ..cubicTo(
+        size.width * 0.92,
+        size.height * 0.43,
+        size.width * 0.88,
+        size.height * 0.62,
+        size.width * 0.74,
+        size.height * 0.64,
+      )
+      ..cubicTo(
+        size.width * 0.77,
+        size.height * 0.79,
+        size.width * 0.61,
+        size.height * 0.88,
+        size.width * 0.51,
+        size.height * 0.76,
+      )
+      ..lineTo(size.width * 0.51, size.height * 0.23);
+
+    final folds = Path()
+      ..moveTo(size.width * 0.34, size.height * 0.29)
+      ..cubicTo(
+        size.width * 0.43,
+        size.height * 0.32,
+        size.width * 0.38,
+        size.height * 0.47,
+        size.width * 0.3,
+        size.height * 0.47,
+      )
+      ..moveTo(size.width * 0.66, size.height * 0.29)
+      ..cubicTo(
+        size.width * 0.57,
+        size.height * 0.32,
+        size.width * 0.62,
+        size.height * 0.47,
+        size.width * 0.7,
+        size.height * 0.47,
+      )
+      ..moveTo(size.width * 0.35, size.height * 0.62)
+      ..cubicTo(
+        size.width * 0.43,
+        size.height * 0.6,
+        size.width * 0.42,
+        size.height * 0.72,
+        size.width * 0.33,
+        size.height * 0.73,
+      )
+      ..moveTo(size.width * 0.65, size.height * 0.62)
+      ..cubicTo(
+        size.width * 0.57,
+        size.height * 0.6,
+        size.width * 0.58,
+        size.height * 0.72,
+        size.width * 0.67,
+        size.height * 0.73,
+      );
+
+    canvas.drawPath(left, paint);
+    canvas.drawPath(right, paint);
+    canvas.drawPath(folds, paint);
   }
 
   @override
@@ -517,6 +708,8 @@ class _InfoChip extends StatelessWidget {
     required this.maxWidth,
     this.minHeight = 36,
     this.alignLeft = false,
+    this.isAbility = false,
+    this.fixedWidth = false,
   });
 
   final String text;
@@ -525,20 +718,26 @@ class _InfoChip extends StatelessWidget {
   final double maxWidth;
   final double minHeight;
   final bool alignLeft;
+  final bool isAbility;
+  final bool fixedWidth;
 
   @override
   Widget build(BuildContext context) {
     return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: maxWidth, minHeight: minHeight),
+      constraints: BoxConstraints(
+        minWidth: fixedWidth ? maxWidth : 0,
+        maxWidth: maxWidth,
+        minHeight: minHeight,
+      ),
       child: Container(
         decoration: BoxDecoration(
-          color: const Color(0x80100617),
-          borderRadius: BorderRadius.circular(8),
+          color: isAbility ? const Color(0x9006070E) : const Color(0x80100617),
+          borderRadius: BorderRadius.circular(isAbility ? 7 : 8),
           border: Border.all(color: borderColor, width: 1),
         ),
         padding: EdgeInsets.symmetric(
           horizontal: alignLeft ? 14 : 12,
-          vertical: 10,
+          vertical: isAbility ? 11 : 10,
         ),
         child: Text(
           text,
