@@ -1,4 +1,4 @@
-package com.example.mobile_design
+package com.kgadevinda.ariseapp
 
 import io.flutter.embedding.android.FlutterActivity
 

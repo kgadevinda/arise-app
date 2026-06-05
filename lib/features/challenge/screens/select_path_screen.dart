@@ -488,23 +488,34 @@ Paint _whiteStroke(double width) {
 class _SwordPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = _whiteStroke(2.4);
+    final paint = _whiteStroke(2.9);
+    final scaleX = size.width / 24;
+    final scaleY = size.height / 24;
+    Offset point(double x, double y) => Offset(x * scaleX, y * scaleY);
 
     final blade = Path()
-      ..moveTo(size.width * 0.18, size.height * 0.15)
-      ..lineTo(size.width * 0.72, size.height * 0.69);
+      ..moveTo(point(14.5, 17.5).dx, point(14.5, 17.5).dy)
+      ..lineTo(point(3, 6).dx, point(3, 6).dy)
+      ..lineTo(point(3, 3).dx, point(3, 3).dy)
+      ..lineTo(point(6, 3).dx, point(6, 3).dy)
+      ..lineTo(point(17.5, 14.5).dx, point(17.5, 14.5).dy);
 
     final guard = Path()
-      ..moveTo(size.width * 0.39, size.height * 0.66)
-      ..lineTo(size.width * 0.62, size.height * 0.43);
+      ..moveTo(point(13, 19).dx, point(13, 19).dy)
+      ..lineTo(point(19, 13).dx, point(19, 13).dy);
 
     final handle = Path()
-      ..moveTo(size.width * 0.67, size.height * 0.73)
-      ..lineTo(size.width * 0.85, size.height * 0.91);
+      ..moveTo(point(16, 16).dx, point(16, 16).dy)
+      ..lineTo(point(20, 20).dx, point(20, 20).dy);
+
+    final pommel = Path()
+      ..moveTo(point(19, 21).dx, point(19, 21).dy)
+      ..lineTo(point(21, 19).dx, point(21, 19).dy);
 
     canvas.drawPath(blade, paint);
     canvas.drawPath(guard, paint);
     canvas.drawPath(handle, paint);
+    canvas.drawPath(pommel, paint);
   }
 
   @override

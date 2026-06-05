@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="mobile_design"
+        android:label="Aris v1.0"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
