@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 
 import 'create_profile_screen.dart';
 
@@ -76,10 +77,8 @@ class StartScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 44),
                               _AwakeningButton(
-                                onPressed: () => Navigator.pushNamed(
-                                  context,
-                                  CreateProfileScreen.routeName,
-                                ),
+                                onPressed: () =>
+                                    context.go(CreateProfileScreen.routeName),
                               ),
                               const SizedBox(height: 12),
                               const Text(

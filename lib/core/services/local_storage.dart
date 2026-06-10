@@ -1,7 +1,17 @@
+import 'package:shared_preferences/shared_preferences.dart';
+
 class LocalStorage {
-  Future<void> init() async {}
+  late final SharedPreferences _preferences;
 
-  Future<void> saveString(String key, String value) async {}
+  Future<void> init() async {
+    _preferences = await SharedPreferences.getInstance();
+  }
 
-  Future<String?> readString(String key) async => null;
+  Future<void> saveString(String key, String value) async {
+    await _preferences.setString(key, value);
+  }
+
+  Future<String?> readString(String key) async {
+    return _preferences.getString(key);
+  }
 }

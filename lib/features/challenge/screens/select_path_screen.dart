@@ -1,85 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
+import '../models/path_option.dart';
+import '../providers/challenge_provider.dart';
 import 'home_screen.dart';
 
-class SelectPathScreen extends StatefulWidget {
+class SelectPathScreen extends StatelessWidget {
   static const String routeName = '/select-path';
 
   const SelectPathScreen({super.key});
 
   @override
-  State<SelectPathScreen> createState() => _SelectPathScreenState();
-}
-
-class _SelectPathScreenState extends State<SelectPathScreen> {
-  int _selectedIndex = 0;
-
-  static const List<_PathOption> _paths = [
-    _PathOption(
-      title: 'FIGHTER',
-      description: 'Masters of close combat and physical prowess',
-      focus: 'Focus: Strength & Vitality',
-      ability: 'Direct confrontation, high damage output',
-      icon: _PathIconType.sword,
-      accent: Color(0xFFFF2D3F),
-      secondary: Color(0xFFFF6A14),
-      glow: Color(0x66FF233A),
-      surfaceStart: Color(0x662A0712),
-      surfaceEnd: Color(0xA20F0309),
-    ),
-    _PathOption(
-      title: 'ASSASSIN',
-      description: 'Swift and deadly, striking from the shadows',
-      focus: 'Focus: Agility & Precision',
-      ability: 'Speed-based attacks, critical strikes',
-      icon: _PathIconType.target,
-      accent: Color(0xFFC238FF),
-      secondary: Color(0xFFFF2C93),
-      glow: Color(0x66C238FF),
-      surfaceStart: Color(0x66340759),
-      surfaceEnd: Color(0xA10D0318),
-    ),
-    _PathOption(
-      title: 'MAGE',
-      description: 'Wielders of arcane power and devastating spells',
-      focus: 'Focus: Intelligence & Mana',
-      ability: 'Ranged magic attacks, crowd control',
-      icon: _PathIconType.bolt,
-      accent: Color(0xFF287BFF),
-      secondary: Color(0xFF13DDF7),
-      glow: Color(0x66159DFF),
-      surfaceStart: Color(0x662B2768),
-      surfaceEnd: Color(0xA006102A),
-    ),
-    _PathOption(
-      title: 'TANK',
-      description: 'Immovable defenders who protect allies',
-      focus: 'Focus: Defense & Endurance',
-      ability: 'Damage absorption, team protection',
-      icon: _PathIconType.shield,
-      accent: Color(0xFF00CC66),
-      secondary: Color(0xFF00E286),
-      glow: Color(0x6600CC66),
-      surfaceStart: Color(0x66102A22),
-      surfaceEnd: Color(0xA006111A),
-    ),
-    _PathOption(
-      title: 'STRATEGIST',
-      description: 'Tactical geniuses who outthink their opponents',
-      focus: 'Focus: Intelligence & Perception',
-      ability: 'Buff allies, debuff enemies, analyze weaknesses',
-      icon: _PathIconType.brain,
-      accent: Color(0xFFFFBA00),
-      secondary: Color(0xFFFF8B00),
-      glow: Color(0x66FFB000),
-      surfaceStart: Color(0x66361712),
-      surfaceEnd: Color(0xA00E0508),
-    ),
-  ];
-
-  @override
   Widget build(BuildContext context) {
+    final selectedIndex = context.select(
+      (ChallengeProvider provider) => provider.selectedPathIndex,
+    );
+    final paths = context.read<ChallengeProvider>().pathOptions;
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -112,25 +51,28 @@ class _SelectPathScreenState extends State<SelectPathScreen> {
                               const SizedBox(height: 18),
                               const _Subtitle(),
                               const SizedBox(height: 41),
-                              for (var i = 0; i < _paths.length; i++) ...[
+                              for (var i = 0; i < paths.length; i++) ...[
                                 _PathCard(
-                                  option: _paths[i],
-                                  selected: i == _selectedIndex,
-                                  onTap: () {
-                                    setState(() => _selectedIndex = i);
-                                  },
+                                  option: paths[i],
+                                  selected: i == selectedIndex,
+                                  onTap: () => context
+                                      .read<ChallengeProvider>()
+                                      .selectPath(i),
                                 ),
                                 SizedBox(
-                                  height: i == _paths.length - 1 ? 36 : 20,
+                                  height: i == paths.length - 1 ? 36 : 20,
                                 ),
                               ],
                               const _NotePanel(),
                               const SizedBox(height: 27),
                               _ConfirmButton(
-                                onPressed: () => Navigator.pushNamed(
-                                  context,
-                                  HomeScreen.routeName,
-                                ),
+                                onPressed: () async {
+                                  await context
+                                      .read<ChallengeProvider>()
+                                      .confirmSelectedPath();
+                                  if (!context.mounted) return;
+                                  context.go(HomeScreen.routeName);
+                                },
                               ),
                               const SizedBox(height: 35),
                               const _ProgressDots(),
@@ -150,34 +92,6 @@ class _SelectPathScreenState extends State<SelectPathScreen> {
     );
   }
 }
-
-class _PathOption {
-  const _PathOption({
-    required this.title,
-    required this.description,
-    required this.focus,
-    required this.ability,
-    required this.icon,
-    required this.accent,
-    required this.secondary,
-    required this.glow,
-    required this.surfaceStart,
-    required this.surfaceEnd,
-  });
-
-  final String title;
-  final String description;
-  final String focus;
-  final String ability;
-  final _PathIconType icon;
-  final Color accent;
-  final Color secondary;
-  final Color glow;
-  final Color surfaceStart;
-  final Color surfaceEnd;
-}
-
-enum _PathIconType { sword, target, bolt, shield, brain }
 
 class _PathBackground extends StatelessWidget {
   const _PathBackground();
@@ -295,18 +209,12 @@ class _PathCard extends StatelessWidget {
     required this.onTap,
   });
 
-  final _PathOption option;
+  final PathOption option;
   final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final abilityText = switch (option.title) {
-      'FIGHTER' => 'Direct confrontation, high damage\noutput',
-      'STRATEGIST' => 'Buff allies, debuff enemies, analyze\nweaknesses',
-      _ => option.ability,
-    };
-
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 364),
       child: GestureDetector(
@@ -410,11 +318,13 @@ class _PathCard extends StatelessWidget {
                             ),
                             const SizedBox(height: 10),
                             _InfoChip(
-                              text: abilityText,
+                              text: option.ability,
                               textColor: const Color(0xFF00D3FF),
                               borderColor: const Color(0x80265470),
                               maxWidth: 232,
-                              minHeight: abilityText.contains('\n') ? 62 : 38,
+                              minHeight: option.ability.contains('\n')
+                                  ? 62
+                                  : 38,
                               alignLeft: true,
                               isAbility: true,
                               fixedWidth: true,
@@ -437,7 +347,7 @@ class _PathCard extends StatelessWidget {
 class _ClassIcon extends StatelessWidget {
   const _ClassIcon({required this.option});
 
-  final _PathOption option;
+  final PathOption option;
 
   @override
   Widget build(BuildContext context) {
@@ -460,16 +370,16 @@ class _ClassIcon extends StatelessWidget {
 class _IconGlyph extends StatelessWidget {
   const _IconGlyph({required this.type});
 
-  final _PathIconType type;
+  final PathIconType type;
 
   @override
   Widget build(BuildContext context) {
     final painter = switch (type) {
-      _PathIconType.sword => _SwordPainter(),
-      _PathIconType.target => _TargetPainter(),
-      _PathIconType.bolt => _BoltPainter(),
-      _PathIconType.shield => _ShieldPainter(),
-      _PathIconType.brain => _BrainPainter(),
+      PathIconType.sword => _SwordPainter(),
+      PathIconType.target => _TargetPainter(),
+      PathIconType.bolt => _BoltPainter(),
+      PathIconType.shield => _ShieldPainter(),
+      PathIconType.brain => _BrainPainter(),
     };
 
     return CustomPaint(size: const Size(34, 34), painter: painter);

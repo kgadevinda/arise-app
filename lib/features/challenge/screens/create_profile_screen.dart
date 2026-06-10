@@ -1,7 +1,9 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
+import '../providers/challenge_provider.dart';
 import 'select_path_screen.dart';
 
 class CreateProfileScreen extends StatelessWidget {
@@ -11,6 +13,8 @@ class CreateProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final challengeProvider = context.read<ChallengeProvider>();
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
@@ -63,7 +67,10 @@ class CreateProfileScreen extends StatelessWidget {
                                 const SizedBox(height: 31),
                                 const _SectionLabel('HUNTER NAME'),
                                 const SizedBox(height: 9),
-                                const _HunterNameField(),
+                                _HunterNameField(
+                                  initialValue: challengeProvider.hunterName,
+                                  onChanged: challengeProvider.setHunterName,
+                                ),
                                 const SizedBox(height: 8),
                                 const Text(
                                   'This name will be displayed throughout your journey',
@@ -97,10 +104,11 @@ class CreateProfileScreen extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 21),
                                 _ContinueButton(
-                                  onPressed: () => Navigator.pushNamed(
-                                    context,
-                                    SelectPathScreen.routeName,
-                                  ),
+                                  onPressed: () async {
+                                    await challengeProvider.saveHunterName();
+                                    if (!context.mounted) return;
+                                    context.go(SelectPathScreen.routeName);
+                                  },
                                 ),
                                 const SizedBox(height: 27),
                                 const _ProgressDots(),
@@ -309,13 +317,18 @@ class _SectionLabel extends StatelessWidget {
 }
 
 class _HunterNameField extends StatelessWidget {
-  const _HunterNameField();
+  const _HunterNameField({required this.initialValue, required this.onChanged});
+
+  final String initialValue;
+  final ValueChanged<String> onChanged;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: 42,
-      child: TextField(
+      child: TextFormField(
+        initialValue: initialValue,
+        onChanged: onChanged,
         cursorColor: const Color(0xFFB96CFF),
         style: const TextStyle(
           color: Color(0xFFECE8F1),
