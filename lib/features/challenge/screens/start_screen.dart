@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import 'create_profile_screen.dart';
 
@@ -39,10 +40,13 @@ class StartScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
                               SizedBox(height: topSpacing),
-                              const _EnergySeal(),
+                              Transform.translate(
+                                offset: Offset(0, 8),
+                                child: _EnergySeal(),
+                              ),
                               const SizedBox(height: 27),
                               const _NotificationPill(),
-                              const SizedBox(height: 25),
+                              const SizedBox(height: 5),
                               const _GradientTitle(),
                               const SizedBox(height: 15),
                               const Text(
@@ -77,7 +81,7 @@ class StartScreen extends StatelessWidget {
                                   CreateProfileScreen.routeName,
                                 ),
                               ),
-                              const SizedBox(height: 24),
+                              const SizedBox(height: 12),
                               const Text(
                                 'The System is watching. The System is waiting.',
                                 textAlign: TextAlign.center,
@@ -112,41 +116,18 @@ class _SystemBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(painter: _SystemBackgroundPainter());
-  }
-}
-
-class _SystemBackgroundPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final rect = Offset.zero & size;
-
-    canvas.drawRect(
-      rect,
-      Paint()
-        ..shader = const LinearGradient(
+    return const DecoratedBox(
+      decoration: BoxDecoration(
+        color: Color(0xFF02040B),
+        gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [
-            Color(0xFF020105),
-            Color(0xFF050109),
-            Color(0xFF07020D),
-            Color(0xFF040107),
-            Color(0xFF010103),
-          ],
-          stops: [0, 0.22, 0.46, 0.74, 1],
-        ).createShader(rect),
-    );
-
-    canvas.drawCircle(
-      const Offset(2, 2),
-      1.8,
-      Paint()..color = const Color(0xFFB54AFF),
+          colors: [Color(0xFF02040B), Color(0xFF120022), Color(0xFF02040B)],
+          stops: [0.0, 0.5, 1.0],
+        ),
+      ),
     );
   }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class _EnergySeal extends StatelessWidget {
@@ -154,66 +135,53 @@ class _EnergySeal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 86,
-      height: 86,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color(0xFF8E49FF), Color(0xFF10C8D8)],
-        ),
-        border: Border.all(color: const Color(0xFF6B39D4), width: 1.4),
-        boxShadow: const [
-          BoxShadow(color: Color(0xA05F24FF), blurRadius: 38, spreadRadius: 4),
-        ],
-      ),
-      child: Center(
-        child: CustomPaint(
-          size: const Size(47, 47),
-          painter: _LightningPainter(),
+    return SizedBox(
+      width: 120,
+      height: 120,
+      child: Transform.translate(
+        offset: const Offset(0, -12),
+        child: Container(
+          width: 116.4,
+          height: 116.4,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF8B5CF6), Color(0xFF7C6CF5), Color(0xFF38BDF8)],
+            ),
+            border: Border.all(color: const Color(0x992E3F8F), width: 1.5),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x147B2EFF),
+                blurRadius: 70,
+                spreadRadius: 0,
+              ),
+              BoxShadow(
+                color: Color(0x8C8B5CF6),
+                blurRadius: 40.5,
+                spreadRadius: 0,
+              ),
+            ],
+          ),
+          child: Center(
+            child: Transform.translate(
+              offset: const Offset(0, 4),
+              child: SvgPicture.string(
+                '''
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M27.5 3.5L7.5 26.3Q6.2 27.5 8 27.5H21.1Q22.6 27.5 22.2 29L18.5 43.2Q18 45 19.4 43.6L41 20Q42.4 18.5 40.5 18.5H27.4Q26.2 18.5 26.3 17.3L27.5 3.5Z" stroke="#EAF2FF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+''',
+                width: 48,
+                height: 48,
+              ),
+            ),
+          ),
         ),
       ),
     );
   }
-}
-
-class _LightningPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final path = Path()
-      ..moveTo(size.width * 0.58, size.height * 0.1)
-      ..lineTo(size.width * 0.2, size.height * 0.48)
-      ..lineTo(size.width * 0.46, size.height * 0.48)
-      ..lineTo(size.width * 0.36, size.height * 0.9)
-      ..lineTo(size.width * 0.8, size.height * 0.38)
-      ..lineTo(size.width * 0.53, size.height * 0.38)
-      ..lineTo(size.width * 0.58, size.height * 0.1);
-
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = const Color(0x551AE8FF)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 7
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
-    );
-
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = const Color(0xFFE9F6FF)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 3.4
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class _NotificationPill extends StatelessWidget {
@@ -309,14 +277,14 @@ class _AwakeningButton extends StatelessWidget {
           ),
           boxShadow: const [
             BoxShadow(
-              color: Color(0x3EBB19FF),
-              blurRadius: 18,
+              color: Color(0x1FBB19FF),
+              blurRadius: 10,
               spreadRadius: 0,
               offset: Offset(-6, 4),
             ),
             BoxShadow(
-              color: Color(0x3300DFFF),
-              blurRadius: 18,
+              color: Color(0x1A00DFFF),
+              blurRadius: 10,
               spreadRadius: 0,
               offset: Offset(7, 4),
             ),

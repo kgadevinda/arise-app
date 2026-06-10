@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -27,80 +28,85 @@ class CreateProfileScreen extends StatelessWidget {
                 child: LayoutBuilder(
                   builder: (context, constraints) {
                     final height = constraints.maxHeight;
-                    final topSpacing = (height * 0.105).clamp(46.0, 80.0);
+                    final topSpacing = (height * 0.075).clamp(34.0, 56.0);
 
                     return SingleChildScrollView(
                       physics: const ClampingScrollPhysics(),
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(minHeight: height),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 22),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              SizedBox(height: topSpacing),
-                              const Center(child: _ProfileSeal()),
-                              const SizedBox(height: 24),
-                              const _GradientTitle(),
-                              const SizedBox(height: 10),
-                              const Text(
-                                'Register your identity with the System',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  color: Color(0xFF86798F),
-                                  fontFamily: 'Rajdhani',
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w300,
-                                  letterSpacing: 0.1,
-                                  height: 1.3,
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight: height,
+                            maxWidth: 393,
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 24),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                SizedBox(height: topSpacing),
+                                const Center(child: _ProfileSeal()),
+                                const SizedBox(height: 24),
+                                const _GradientTitle(),
+                                const SizedBox(height: 10),
+                                const Text(
+                                  'Register your identity with the System',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: Color(0xFF86798F),
+                                    fontFamily: 'Rajdhani',
+                                    fontSize: 13,
+                                    fontWeight: FontWeight.w300,
+                                    letterSpacing: 0.1,
+                                    height: 1.3,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: 31),
-                              const _SectionLabel('HUNTER NAME'),
-                              const SizedBox(height: 9),
-                              const _HunterNameField(),
-                              const SizedBox(height: 8),
-                              const Text(
-                                'This name will be displayed throughout your journey',
-                                style: TextStyle(
-                                  color: Color(0xFF58515F),
-                                  fontFamily: 'Rajdhani',
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w300,
-                                  letterSpacing: 0.1,
-                                  height: 1.25,
+                                const SizedBox(height: 31),
+                                const _SectionLabel('HUNTER NAME'),
+                                const SizedBox(height: 9),
+                                const _HunterNameField(),
+                                const SizedBox(height: 8),
+                                const Text(
+                                  'This name will be displayed throughout your journey',
+                                  style: TextStyle(
+                                    color: Color(0xFF58515F),
+                                    fontFamily: 'Rajdhani',
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.w300,
+                                    letterSpacing: 0.1,
+                                    height: 1.25,
+                                  ),
                                 ),
-                              ),
-                              const SizedBox(height: 23),
-                              const _SystemCard(
-                                label: 'INITIAL ASSIGNMENT',
-                                message:
-                                    'All future growth will be revealed through dedication.',
-                                borderColor: Color(0xFF8422A7),
-                                backgroundStart: Color(0x80310A49),
-                                backgroundEnd: Color(0x59210539),
-                              ),
-                              const SizedBox(height: 12),
-                              const _SystemCard(
-                                label: 'SYSTEM RECORD',
-                                message:
-                                    'The System will track your progress, achievements, and growth permanently.',
-                                borderColor: Color(0xFF005C89),
-                                backgroundStart: Color(0x6B061B43),
-                                backgroundEnd: Color(0x5C071534),
-                                labelColor: Color(0xFF00D9FF),
-                              ),
-                              const SizedBox(height: 21),
-                              _ContinueButton(
-                                onPressed: () => Navigator.pushNamed(
-                                  context,
-                                  SelectPathScreen.routeName,
+                                const SizedBox(height: 23),
+                                const _SystemCard(
+                                  label: 'INITIAL ASSIGNMENT',
+                                  message:
+                                      'All future growth will be revealed through dedication.',
+                                  borderColor: Color(0xFF8422A7),
+                                  backgroundStart: Color(0x80310A49),
+                                  backgroundEnd: Color(0x59210539),
                                 ),
-                              ),
-                              const SizedBox(height: 27),
-                              const _ProgressDots(),
-                              const SizedBox(height: 24),
-                            ],
+                                const SizedBox(height: 12),
+                                const _SystemCard(
+                                  label: 'SYSTEM RECORD',
+                                  message:
+                                      'The System will track your progress, achievements, and growth permanently.',
+                                  borderColor: Color(0xFF005C89),
+                                  backgroundStart: Color(0x6B061B43),
+                                  backgroundEnd: Color(0x5C071534),
+                                  labelColor: Color(0xFF00D9FF),
+                                ),
+                                const SizedBox(height: 21),
+                                _ContinueButton(
+                                  onPressed: () => Navigator.pushNamed(
+                                    context,
+                                    SelectPathScreen.routeName,
+                                  ),
+                                ),
+                                const SizedBox(height: 27),
+                                const _ProgressDots(),
+                                const SizedBox(height: 24),
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -130,6 +136,8 @@ class _ProfileBackgroundPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
 
+    canvas.drawRect(rect, Paint()..color = const Color(0xFF02040B));
+
     canvas.drawRect(
       rect,
       Paint()
@@ -137,34 +145,30 @@ class _ProfileBackgroundPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            Color(0xFF030105),
-            Color(0xFF07020E),
-            Color(0xFF090313),
-            Color(0xFF050109),
-            Color(0xFF010103),
+            Color(0xFF000000),
+            Color(0xD9000000),
+            Color(0x2E3C0366),
+            Color(0xD9000000),
+            Color(0xFF000000),
           ],
-          stops: [0, 0.26, 0.5, 0.78, 1],
+          stops: [0, 0.2, 0.5, 0.8, 1],
         ).createShader(rect),
     );
 
-    canvas.drawCircle(
-      Offset(size.width * 0.5, size.height * 0.16),
-      size.width * 0.22,
+    canvas.drawRect(
+      rect,
       Paint()
-        ..shader =
-            RadialGradient(
-              colors: const [
-                Color(0x5D7F22FF),
-                Color(0x1C5E1EA5),
-                Color(0x00000000),
-              ],
-              stops: const [0, 0.44, 1],
-            ).createShader(
-              Rect.fromCircle(
-                center: Offset(size.width * 0.5, size.height * 0.16),
-                radius: size.width * 0.22,
-              ),
-            ),
+        ..shader = const RadialGradient(
+          center: Alignment(0, -0.02),
+          radius: 0.62,
+          colors: [
+            Color(0x1A7B2EFF),
+            Color(0x0F7B2EFF),
+            Color(0x067B2EFF),
+            Color(0x00000000),
+          ],
+          stops: [0, 0.42, 0.72, 1],
+        ).createShader(rect),
     );
   }
 
@@ -185,19 +189,69 @@ class _ProfileSeal extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF9848FF), Color(0xFF0CC8E7)],
+          colors: [Color(0xFF8B5CF6), Color(0xFF8B5CF6), Color(0xFF38BDF8)],
+          stops: [0.0, 0.65, 1.0],
         ),
+        border: Border.all(color: const Color(0x993347A8), width: 1.5),
         boxShadow: const [
           BoxShadow(color: Color(0xAA6D27FF), blurRadius: 32, spreadRadius: 2),
         ],
       ),
-      child: const Icon(
-        Icons.person_outline_rounded,
-        color: Colors.white,
-        size: 35,
+      child: const Center(
+        child: CustomPaint(
+          size: Size(38.5, 38.5),
+          painter: _ProfileIconPainter(),
+        ),
       ),
     );
   }
+}
+
+class _ProfileIconPainter extends CustomPainter {
+  const _ProfileIconPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3.45
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+
+    canvas.drawCircle(
+      Offset(size.width * 0.5, size.height * 0.35),
+      size.width * 0.16,
+      paint,
+    );
+
+    final shoulders = Path()
+      ..moveTo(size.width * 0.22, size.height * 0.78)
+      ..lineTo(size.width * 0.22, size.height * 0.72)
+      ..cubicTo(
+        size.width * 0.22,
+        size.height * 0.61,
+        size.width * 0.31,
+        size.height * 0.55,
+        size.width * 0.42,
+        size.height * 0.55,
+      )
+      ..lineTo(size.width * 0.58, size.height * 0.55)
+      ..cubicTo(
+        size.width * 0.69,
+        size.height * 0.55,
+        size.width * 0.78,
+        size.height * 0.61,
+        size.width * 0.78,
+        size.height * 0.72,
+      )
+      ..lineTo(size.width * 0.78, size.height * 0.78);
+
+    canvas.drawPath(shoulders, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class _GradientTitle extends StatelessWidget {
@@ -320,7 +374,7 @@ class _SystemCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      constraints: const BoxConstraints(minHeight: 83),
+      constraints: const BoxConstraints(minHeight: 82),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(6),
         border: Border.all(color: borderColor, width: 1),
@@ -331,32 +385,34 @@ class _SystemCard extends StatelessWidget {
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(13, 15, 13, 14),
+        padding: const EdgeInsets.fromLTRB(14, 13, 14, 13),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
               label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 color: labelColor,
                 fontFamily: 'Orbitron',
                 fontSize: 8,
                 fontWeight: FontWeight.w400,
                 letterSpacing: 0.4,
-                height: 1,
+                height: 1.2,
               ),
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             Text(
               message,
+              softWrap: true,
               style: const TextStyle(
                 color: Color(0xFFC1B8CA),
                 fontFamily: 'Rajdhani',
                 fontSize: 12,
                 fontWeight: FontWeight.w300,
                 letterSpacing: 0.1,
-                height: 1.45,
+                height: 1.38,
               ),
             ),
           ],

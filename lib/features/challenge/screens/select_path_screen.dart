@@ -774,44 +774,47 @@ class _NotePanel extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 364),
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: const Color(0xFF77239E), width: 1),
-          gradient: const LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [Color(0x80300A47), Color(0x59170528)],
+      child: SizedBox(
+        width: double.infinity,
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: const Color(0xFF77239E), width: 1),
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0x80300A47), Color(0x59170528)],
+            ),
           ),
-        ),
-        padding: const EdgeInsets.fromLTRB(19, 21, 19, 20),
-        child: const Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              'NOTE',
-              style: TextStyle(
-                color: Color(0xFFA571C8),
-                fontFamily: 'Rajdhani',
-                fontSize: 12,
-                fontWeight: FontWeight.w300,
-                letterSpacing: 0.25,
-                height: 1,
+          padding: const EdgeInsets.fromLTRB(19, 21, 19, 20),
+          child: const Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                'NOTE',
+                style: TextStyle(
+                  color: Color(0xFFA571C8),
+                  fontFamily: 'Rajdhani',
+                  fontSize: 12,
+                  fontWeight: FontWeight.w300,
+                  letterSpacing: 0.25,
+                  height: 1,
+                ),
               ),
-            ),
-            SizedBox(height: 11),
-            Text(
-              'Your class choice affects initial stats but does not\nlimit your growth. All stats can be improved through\ntraining and quests.',
-              style: TextStyle(
-                color: Color(0xFFD4CBDC),
-                fontFamily: 'Rajdhani',
-                fontSize: 14,
-                fontWeight: FontWeight.w300,
-                letterSpacing: 0.1,
-                height: 1.55,
+              SizedBox(height: 11),
+              Text(
+                'Your class choice affects initial stats but does not\nlimit your growth. All stats can be improved through\ntraining and quests.',
+                style: TextStyle(
+                  color: Color(0xFFD4CBDC),
+                  fontFamily: 'Rajdhani',
+                  fontSize: 14,
+                  fontWeight: FontWeight.w300,
+                  letterSpacing: 0.1,
+                  height: 1.55,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -828,6 +831,7 @@ class _ConfirmButton extends StatelessWidget {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 364),
       child: SizedBox(
+        width: double.infinity,
         height: 66,
         child: DecoratedBox(
           decoration: BoxDecoration(
